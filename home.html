@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>不将就旅行 - 规划你的旅程</title>
+    <style>
+        /* 基础样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0fafa; /* 极淡的青色背景 */
+            animation: fadeInPage 0.8s ease-in-out;
+        }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* 导航栏设计 */
+        nav {
+            background-color: #0b6e75; /* 延续 index 的按钮深色 */
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 8%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+        /* 新建卡片的特殊样式 */
+.add-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: transparent !important; /* 背景透明 */
+    border: 3px dashed #0b6e75; /* 虚线边框 */
+    box-shadow: none !important; /* 初始无阴影 */
+    cursor: pointer;
+    min-height: 310px; /* 保持与普通卡片高度一致 */
+    transition: all 0.3s ease !important;
+}
+
+.add-card:hover {
+    border-color: #0cdbff;
+    background-color: rgba(12, 219, 255, 0.05) !important;
+    transform: translateY(-10px);
+}
+
+.add-content {
+    text-align: center;
+    color: #0b6e75;
+    transition: color 0.3s;
+}
+
+.add-card:hover .add-content {
+    color: #0cdbff;
+}
+
+.plus-icon {
+    font-size: 4rem;
+    font-weight: 100;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.add-content p {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        /* 导航悬浮效果 */
+        .nav-links a:hover {
+            color: #0cdbff; /* 延续 index 的亮色 */
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #0cdbff;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* 主体内容 */
+        .main-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            margin-bottom: 30px;
+        }
+
+        .section-header h2 {
+            color: #0b6e75;
+            font-size: 2rem;
+            border-left: 6px solid #0cdbff;
+            padding-left: 15px;
+        }
+
+        /* 模拟卡片展示（社区预览） */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .travel-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .travel-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-img {
+            height: 200px;
+            background-color: #e0e0e0;
+            background: linear-gradient(45deg, #0b6e75, #0cdbff); /* 临时占位图 */
+        }
+
+        .card-info {
+            padding: 20px;
+        }
+
+        .card-info h3 { margin-bottom: 10px; color: #333; }
+        .card-info p { color: #666; font-size: 0.9rem; line-height: 1.5; }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">不将就旅行</div>
+        <ul class="nav-links">
+            <li><a href="#">计划</a></li>
+            <li><a href="#">社区</a></li>
+            <li><a href="#">我的</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-container">
+        <div class="section-header">
+            <h2>开启你的新计划</h2>
+        </div>
+        
+        <div class="card-grid">
+            <div class="travel-card add-card" onclick="window.location.href='1.html'">
+    <div class="add-content">
+        <div class="plus-icon">+</div>
+        <p>创建新行程</p>
+    </div>
+</div>
+            <div class="travel-card">
+                <div class="card-img"></div>
+                <div class="card-info">
+                    <h3>寻找灵感：川西环线</h3>
+                    <p>探索雪山与草地，这是一场关于自由的放逐...</p>
+                </div>
+            </div>
+            <div class="travel-card">
+                <div class="card-img" style="filter: hue-rotate(45deg);"></div>
+                <div class="card-info">
+                    <h3>我的行程：三亚暖冬</h3>
+                    <p>还没写完的计划，点击继续编辑...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

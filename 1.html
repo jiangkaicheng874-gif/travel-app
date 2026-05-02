@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>不将就旅行 - 选定你的时刻</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body {
+            height: 100vh;
+            background: #0b6e75;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 背景动态水波纹（装饰用） */
+        .water-bg {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, #0cdbff 0%, #0b6e75 70%);
+            top: -50%;
+            left: -50%;
+            opacity: 0.3;
+            animation: waveRotate 15s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes waveRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* 日期卡片主体 */
+        .date-card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            width: 400px;
+            overflow: hidden; /* 裁剪内部波纹 */
+        }
+
+        h2 { color: #0b6e75; margin-bottom: 20px; }
+
+        .date-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* 自定义日期输入框 */
+        .input-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        input[type="date"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0f2f1;
+            border-radius: 15px;
+            font-size: 1rem;
+            outline: none;
+            background: transparent;
+            cursor: pointer;
+            position: relative;
+            z-index: 2;
+            transition: color 0.3s;
+        }
+
+        /* 核心：水波纹特效层 */
+        .ripple {
+            position: absolute;
+            background: rgba(12, 219, 255, 0.4);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: rippleEffect 0.6s linear;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes rippleEffect {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        .confirm-btn {
+            margin-top: 25px;
+            width: 100%;
+            padding: 15px;
+            background: #0b6e75;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .confirm-btn:hover { background: #0cdbff; box-shadow: 0 5px 15px rgba(12,219,255,0.4); }
+    </style>
+</head>
+<body>
+
+    <div class="water-bg"></div>
+
+    <div class="date-card">
+        <h2>选择旅行周期</h2>
+        <div class="date-inputs">
+            <div class="input-wrapper" onclick="createRipple(event)">
+                <label style="font-size: 0.8rem; color: #666; display: block; text-align: left; margin-bottom: 5px;">出发日期</label>
+                <input type="date" id="start">
+            </div>
+            <div class="input-wrapper" onclick="createRipple(event)">
+                <label style="font-size: 0.8rem; color: #666; display: block; text-align: left; margin-bottom: 5px;">返回日期</label>
+                <input type="date" id="end">
+            </div>
+        </div>
+        <button class="confirm-btn" onclick="saveDates()">确定行程</button>
+    </div>
+
+    <script>
+        function createRipple(event) {
+            const wrapper = event.currentTarget;
+            
+            // 创建波纹元素
+            const circle = document.createElement("span");
+            const diameter = Math.max(wrapper.clientWidth, wrapper.clientHeight);
+            const radius = diameter / 2;
+
+            // 获取点击位置
+            const rect = wrapper.getBoundingClientRect();
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - rect.left - radius}px`;
+            circle.style.top = `${event.clientY - rect.top - radius}px`;
+            circle.classList.add("ripple");
+
+            // 移除旧的波纹
+            const ripple = wrapper.getElementsByClassName("ripple")[0];
+            if (ripple) { ripple.remove(); }
+
+            wrapper.appendChild(circle);
+        }
+
+        function saveDates() {
+            const start = document.getElementById('start').value;
+            const end = document.getElementById('end').value;
+            if(!start || !end) {
+                alert("请选择完整的旅行日期");
+                return;
+            }
+            alert(`日期已记录：${start} 至 ${end}。即将进入 Java 后端逻辑生成日程！`);
+            // 这里可以跳转或提交到 Java Controller
+        }
+    </script>
+</body>
+</html>
